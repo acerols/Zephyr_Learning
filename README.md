@@ -123,6 +123,8 @@ bash scripts/lab.sh debug ra4e2
 
 ## 5. 学習ロードマップ
 
+**[Zephyr RTOSアーキテクチャ解析教材（全9章）](docs/architecture/README.md)** を追加しました。RISC-V / Cortex-M33の起動・割込み・タイマ・スケジューラ・コンテキストスイッチ・同期・ドライバ・権限管理を、同じアプリのGDB観察を通して比較します。分析用の再利用可能な [Skill](.agents/skills/zephyr-architecture/SKILL.md) も用意しています。
+
 [解析ロードマップ](docs/00-roadmap.md) → [起動処理の比較実習](docs/01-boot.md) → 割込み・タイマ・スケジューラと順に進みます。各章は共通カーネルの処理とCPU依存処理を分けて記録します。
 
 GitHub ActionsではUbuntuとmacOS (Apple Silicon / Intel) で3ターゲットのビルドを試します。実機での動作確認は別に必要です。現時点の確認内容は [検証記録](docs/validation.md) を参照してください。
