@@ -10,7 +10,12 @@ ZephyrのOS内部を、アプリ側からカーネル、アーキテクチャ固
 
 Zephyr **v4.3.0**、Zephyr SDK **0.17.4**に固定します。最新版mainを直接使わず、同じソースとツールで比較します。FPB-RA4E2はこの版の標準ボード一覧にないので、同じMCUを使うEK-RA4E2のSoC定義を利用した独自ボード定義（UART/GPIOに限定）を同梱します。EKボードそのものとして動かすのではありません。
 
-## 1. 準備（Windows / WSL2 Ubuntu 24.04）
+## 1. 準備
+
+- Windows：WSL2 Ubuntu 24.04（以下）
+- macOS（Apple Silicon / Intel）：[macOSセットアップ手順](docs/03-macos-setup.md)
+
+### Windows / WSL2 Ubuntu 24.04
 
 PowerShellでWSL2を未導入なら、`wsl --install -d Ubuntu-24.04` を実行し、必要に応じて再起動します。
 Ubuntuターミナルで以下を実行します。
@@ -37,7 +42,7 @@ bash scripts/bootstrap.sh
 ZIPの場合は `git clone` の代わりに、`~/dev/zephyr-lab/zephyr-architecture-lab` に展開してから `git init -b main; git add .; git commit -m "Initial Zephyr architecture lab"` を実行してください。
 
 bootstrapは親にwest workspaceを作成し、Zephyr、CMSIS、CMSIS_6、Renesas HALを取得します。SDKはARM/RISC-V用のみ取得します。初回は数GBの空き容量とネット接続が必要です。
-SDKインストーラは [公式リリース](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v0.17.4) の固定URLとSHA-256で検証して取得します。GitHub APIのレート制限に依存しません。対象ホストはx86_64 Linux/WSL2です。
+SDKインストーラは [公式リリース](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v0.17.4) の固定URLとSHA-256で検証して取得します。GitHub APIのレート制限に依存しません。対象ホストはx86_64 Linux/WSL2とmacOS（arm64 / x86_64）です。macOSではHomebrewのQEMUを使用します。
 
 ```text
 zephyr-lab/                        # west workspace (Git管理外)
@@ -103,7 +108,7 @@ bash scripts/lab.sh gdb rv64
 GDBで `continue`、`info registers`、`stepi`、`bt` を実行できます。初期停止位置から起動処理を調べる手順は [第1章](docs/01-boot.md)。
 Cortex-M33 QEMUは両方とも `rv64` を `cm33` に変更して同じ手順を実行します。ビルドごとのELFを間違えないこと。
 
-VS CodeはWSL拡張機能を使い、Ubuntuターミナルからリポジトリで `code .` します。C/C++拡張・Cortex-Debug拡張（WSL側）をインストールするとタスクで各ビルドやQEMUを実行できます。QEMU debugserverを別ターミナルで起動した後、Run and Debugで対応するQEMU GDB設定を選択します。初回は Terminal > Run Task > build: rv64（または cm33）、続けて debugserver: rv64（または cm33）を選択します。QEMUが停止待機になったらF5で該当設定に接続し、F10/F11でステップ実行できます。VS CodeのGUIが動かない場合も上記のGDB CLIが使用できます。
+WindowsではVS CodeのWSL拡張機能を使い、Ubuntuターミナルからリポジトリで `code .` します。macOSでは通常のVS Codeで同じリポジトリを開きます。C/C++拡張・Cortex-Debug拡張（WindowsではWSL側、Macではローカル側）をインストールするとタスクで各ビルドやQEMUを実行できます。QEMU debugserverを別ターミナルで起動した後、Run and Debugで対応するQEMU GDB設定を選択します。初回は Terminal > Run Task > build: rv64（または cm33）、続けて debugserver: rv64（または cm33）を選択します。QEMUが停止待機になったらF5で該当設定に接続し、F10/F11でステップ実行できます。VS CodeのGUIが動かない場合も上記のGDB CLIが使用できます。
 IntelliSenseのcompile_commands.jsonは初期設定でRV64を参照します。Cortex-M33解析時は `.vscode/settings.json` を該当するbuildに変更してください。
 
 ## 4. FPB-RA4E2実機
@@ -120,6 +125,6 @@ bash scripts/lab.sh debug ra4e2
 
 [解析ロードマップ](docs/00-roadmap.md) → [起動処理の比較実習](docs/01-boot.md) → 割込み・タイマ・スケジューラと順に進みます。各章は共通カーネルの処理とCPU依存処理を分けて記録します。
 
-GitHub Actionsでは3ターゲットのビルドを試します。実機での動作確認は別に必要です。現時点の確認内容は [検証記録](docs/validation.md) を参照してください。
+GitHub ActionsではUbuntuとmacOS (Apple Silicon / Intel) で3ターゲットのビルドを試します。実機での動作確認は別に必要です。現時点の確認内容は [検証記録](docs/validation.md) を参照してください。
 
 公式参考: [Zephyr v4.3.0](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0) / [RV64 QEMU](https://docs.zephyrproject.org/latest/boards/qemu/riscv64/doc/index.html) / [MPS2](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) / [FPB-RA4E2](https://www.renesas.com/ja/design-resources/boards-kits/fpb-ra4e2).

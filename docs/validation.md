@@ -15,4 +15,6 @@ Zephyr v4.3.0 (3568e1b6d5cdd51a6b964a2a1d6d29200fea2056)、SDK 0.17.4、GNU GCC 
 - FPB-RA4E2: Devicetreeの生成、J-Link runnerの生成、ELF/HEX生成を確認。クロック、VCOM、GPIO、書き込み、実機ブレークポイントは未検証。
 - RV64の標準ボードdefconfigでユーザースタック設定が無効というKconfig警告、FPBのSoC定義に由来するTRNGノードのDTC警告、ASSERT有効の警告があるが、3つともリンク成功した。M33 QEMUの未接続NIC警告は今回の実習に影響しない。
 
-注意: WSL2上の初回bootstrap全工程、VS CodeのGUIでのF5実行、GitHub Actions実行は未検証。CLIでのQEMU/GDBは実行済み。FPBの実機定義は試作状態であり、書き込み前に設定領域と既存ファームウェアの扱いを確認する。
+初回の [Ubuntu GitHub Actions](https://github.com/acerols/Zephyr_Learning/actions/runs/51730377493) でもクリーン環境からbootstrapと3ターゲットのビルドが成功した。
+
+注意: WSL2上の初回bootstrap全工程、VS CodeのGUIでのF5実行、macOSの実機接続は未検証。macOSはApple SiliconとIntelのCIを追加して検証する（結果はActionsを参照）。CLIでのQEMU/GDBは実行済み。FPBの実機定義は試作状態であり、書き込み前に設定領域と既存ファームウェアの扱いを確認する。

@@ -9,7 +9,7 @@ if [[ -f "$workspace/.west/config" ]]; then
         exit 1
     fi
 fi
-python3 -m venv "$repo/.venv"
+"${PYTHON3:-python3}" -m venv "$repo/.venv"
 source "$repo/.venv/bin/activate"
 python -m pip install 'west==1.5.0'
 if [[ ! -f "$workspace/.west/config" ]]; then

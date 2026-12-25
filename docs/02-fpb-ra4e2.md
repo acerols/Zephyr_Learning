@@ -13,6 +13,8 @@
 
 ## USBとデバッグ
 
+macOSでのUSB接続・J-Link設定は [macOSセットアップ手順](03-macos-setup.md#6-fpb-ra4e2実機) を参照してください。Macではusbipdは不要です。
+
 WSL2でのビルドはUSB不要。実機書き込みには [SEGGER J-Link Software](https://www.segger.com/downloads/jlink/) をWSL/Linuxにインストールし、WindowsのUSBデバイスを[usbipd-win](https://learn.microsoft.com/windows/wsl/connect-usb)でWSLへ接続する必要がある。
 
 Windows PowerShellの管理者権限で、接続するJ-LinkのBUSIDを確認する。
@@ -38,6 +40,6 @@ WindowsでJ-Linkをそのまま使う場合はSEGGER Ozoneで `build/ra4e2/zephy
 
 ## VS Code から直接デバッグ
 
-WSL拡張で開き、Cortex-DebugをWSL側にインストールする。SEGGERのLinux用GDB Server（通常は `JLinkGDBServerCLExe`）がPATHにあることを確認する。PATHにない場合は `.vscode/launch.json` のFPB設定へ `"serverpath": "/実際のパス/JLinkGDBServerCLExe"` を追加する。
+WindowsではWSL拡張で開き、Cortex-DebugをWSL側にインストールする。macOSではローカルにインストールする。SEGGERのLinux用GDB Server（通常は `JLinkGDBServerCLExe`）がPATHにあることを確認する。PATHにない場合は `.vscode/launch.json` のFPB設定へ `"serverpath": "/実際のパス/JLinkGDBServerCLExe"` を追加する。
 
 Run and Debugから **FPB-RA4E2: J-Link (flash and debug)** を選びF5。preLaunchTaskがビルドを実行し、Cortex-DebugがJ-Linkに接続してフラッシュを書き込み、mainにブレークする。起動処理を追う場合は runToEntryPoint を削除し、リセット時の停止状態から観察する。これは実機に書き込む操作であり、既存のコード・設定領域のバックアップが必要な場合は先に保存する。
