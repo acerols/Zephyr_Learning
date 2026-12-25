@@ -1,0 +1,4 @@
+# Portions copyright (c) 2024-2025 Renesas Electronics Corporation
+# SPDX-License-Identifier: Apache-2.0
+config BOARD_FPB_RA4E2
+	select SOC_R7FA4E2B93CFM

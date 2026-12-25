@@ -1,0 +1,104 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build: rv64",
+            "type": "shell",
+            "command": "bash scripts/lab.sh build rv64",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "run: rv64",
+            "type": "shell",
+            "command": "bash scripts/lab.sh run rv64",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "debugserver: rv64",
+            "type": "shell",
+            "command": "bash scripts/lab.sh debugserver rv64",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "gdb: rv64",
+            "type": "shell",
+            "command": "bash scripts/lab.sh gdb rv64",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build: cm33",
+            "type": "shell",
+            "command": "bash scripts/lab.sh build cm33",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "run: cm33",
+            "type": "shell",
+            "command": "bash scripts/lab.sh run cm33",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "debugserver: cm33",
+            "type": "shell",
+            "command": "bash scripts/lab.sh debugserver cm33",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "gdb: cm33",
+            "type": "shell",
+            "command": "bash scripts/lab.sh gdb cm33",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build: ra4e2",
+            "type": "shell",
+            "command": "bash scripts/lab.sh build ra4e2",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "flash: ra4e2",
+            "type": "shell",
+            "command": "bash scripts/lab.sh flash ra4e2",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "debug: ra4e2",
+            "type": "shell",
+            "command": "bash scripts/lab.sh debug ra4e2",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

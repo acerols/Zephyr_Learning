@@ -1,0 +1,12 @@
+identifier: fpb_ra4e2
+name: Renesas FPB-RA4E2
+type: mcu
+arch: arm
+ram: 40
+flash: 128
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart
+vendor: renesas

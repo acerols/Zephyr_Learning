@@ -1,0 +1,54 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "QEMU GDB: rv64 (start debugserver first)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/rv64/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${workspaceFolder}/../sdk-0.17.4/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gdb",
+            "miDebuggerServerAddress": "localhost:1234",
+            "launchCompleteCommand": "None",
+            "stopAtEntry": false,
+            "setupCommands": [
+                {
+                    "text": "break main"
+                }
+            ]
+        },
+        {
+            "name": "QEMU GDB: cm33 (start debugserver first)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/cm33/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${workspaceFolder}/../sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "miDebuggerServerAddress": "localhost:1234",
+            "launchCompleteCommand": "None",
+            "stopAtEntry": false,
+            "setupCommands": [
+                {
+                    "text": "break main"
+                }
+            ]
+        },
+        {
+            "name": "FPB-RA4E2: J-Link (flash and debug)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/ra4e2/zephyr/zephyr.elf",
+            "servertype": "jlink",
+            "device": "R7FA4E2B9",
+            "interface": "swd",
+            "gdbPath": "${workspaceFolder}/../sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "armToolchainPath": "${workspaceFolder}/../sdk-0.17.4/arm-zephyr-eabi/bin",
+            "toolchainPrefix": "arm-zephyr-eabi",
+            "preLaunchTask": "build: ra4e2",
+            "runToEntryPoint": "main"
+        }
+    ]
+}
