@@ -49,6 +49,27 @@
             "toolchainPrefix": "arm-zephyr-eabi",
             "preLaunchTask": "build: ra4e2",
             "runToEntryPoint": "main"
+        },
+        {
+            "name": "FPB-RA4E2: external GDB server (attach only)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/ra4e2/zephyr/zephyr.elf",
+            "servertype": "external",
+            "gdbTarget": "${input:fpbGdbEndpoint}",
+            "gdbPath": "${workspaceFolder}/../sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "armToolchainPath": "${workspaceFolder}/../sdk-0.17.4/arm-zephyr-eabi/bin",
+            "toolchainPrefix": "arm-zephyr-eabi",
+            "loadFiles": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "fpbGdbEndpoint",
+            "type": "promptString",
+            "description": "External GDB server host:port (prefer SSH tunnel)",
+            "default": "127.0.0.1:2331"
         }
     ]
 }

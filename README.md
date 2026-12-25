@@ -113,7 +113,7 @@ IntelliSenseのcompile_commands.jsonは初期設定でRV64を参照します。C
 
 ## 4. FPB-RA4E2実機
 
-[実機の手順と注意事項](docs/02-fpb-ra4e2.md) を参照してください。
+[実機の手順と注意事項](docs/02-fpb-ra4e2.md) を参照してください。別PCにGDB Serverを起動する場合は [リモートGDB接続](docs/04-remote-hil.md) を参照してください。
 実機はUSB接続してJ-Linkが認識されるホストでの書き込み・デバッグが必要です。QEMUと違って書き込みによりフラッシュが更新されます。既存のファームウェアを必要とする場合は事前にバックアップしてください。
 
 ```bash
