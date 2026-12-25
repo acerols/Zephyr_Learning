@@ -41,7 +41,7 @@ bash scripts/bootstrap.sh
 
 ZIPの場合は `git clone` の代わりに、`~/dev/zephyr-lab/zephyr-architecture-lab` に展開してから `git init -b main; git add .; git commit -m "Initial Zephyr architecture lab"` を実行してください。
 
-bootstrapは親にwest workspaceを作成し、Zephyr、CMSIS、CMSIS_6、Renesas HALを取得します。SDKはARM/RISC-V用のみ取得します。初回は数GBの空き容量とネット接続が必要です。
+bootstrapは親にwest workspaceを作成し、Zephyr、CMSIS、CMSIS_6、Renesas HAL、SEGGER RTTを取得します。SDKはARM/RISC-V用のみ取得します。初回は数GBの空き容量とネット接続が必要です。
 SDKインストーラは [公式リリース](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v0.17.4) の固定URLとSHA-256で検証して取得します。GitHub APIのレート制限に依存しません。対象ホストはx86_64 Linux/WSL2とmacOS（arm64 / x86_64）です。macOSではHomebrewのQEMUを使用します。
 
 ```text
@@ -113,7 +113,7 @@ IntelliSenseのcompile_commands.jsonは初期設定でRV64を参照します。C
 
 ## 4. FPB-RA4E2実機
 
-[実機の手順と注意事項](docs/02-fpb-ra4e2.md) を参照してください。別PCにGDB Serverを起動する場合は [リモートGDB接続](docs/04-remote-hil.md) を参照してください。
+[実機の手順と注意事項](docs/02-fpb-ra4e2.md) を参照してください。別PCにGDB Serverを起動する場合は [リモートGDB接続](docs/04-remote-hil.md) を参照してください。YAMLで実機のブレークポイントとRTT期待値を指定する方法は [HIL/RTT自動評価](docs/05-hil-rtt.md) を参照してください。RA4E2のコンソールはRTT、QEMUはUARTです。
 実機はUSB接続してJ-Linkが認識されるホストでの書き込み・デバッグが必要です。QEMUと違って書き込みによりフラッシュが更新されます。既存のファームウェアを必要とする場合は事前にバックアップしてください。
 
 ```bash

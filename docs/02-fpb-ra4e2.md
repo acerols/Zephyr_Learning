@@ -4,7 +4,7 @@
 
 - MCU: R7FA4E2B93CFM、Cortex-M33、128 KB code flash、40 KB SRAM。
 - デバッグ: 基板のJ-Link OB、SWD、デバイス名 R7FA4E2B9。
-- コンソール: SCI0、P411 TX／P410 RX、115200 8N1（J-Link VCOM）。
+- コンソール: SEGGER RTT（チャネル0）。SCI0、P411 TX／P410 RX、115200 8N1（J-Link VCOM）はUARTとして利用可能だが、デフォルトコンソールには使用しない。
 - LED1 P207、LED2 P206、ユーザースイッチ P304。
 - デフォルトのハードウェアでは24 MHz水晶への接続ジャンパは開放。HOCO 20 MHzを利用するボード定義。PLL 200 MHz、ICLK 100 MHzを意図している。
 - UART/GPIO以外のボード固有デバイスはこの初期版の対象外。
@@ -35,7 +35,7 @@ GDBで `break main`、`continue`。書き込み前にJ-Linkが正しいMCUに接
 
 WindowsでJ-Linkをそのまま使う場合はSEGGER Ozoneで `build/ra4e2/zephyr/zephyr.elf` を開く方法もある。Windows側からELFを開けるパスを指定し、デバイス R7FA4E2B9、SWD、USBを選択する。ビルド元ソースパスはWSLなのでソース検索パスの設定が必要になる場合がある。
 
-実機で未確認な場合は、リセットハンドラ、`main`到達、UART出力の順で確認する。書き込みが成功しただけでボード移植が成功したとは判断しない。
+実機で未確認な場合は、リセットハンドラ、`main`到達、RTT出力の順で確認する。書き込みが成功しただけでボード移植が成功したとは判断しない。[YAML駆動HIL/RTT](05-hil-rtt.md) で自動評価できます。
 
 
 ## VS Code から直接デバッグ

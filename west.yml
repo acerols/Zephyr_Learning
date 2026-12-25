@@ -11,5 +11,6 @@ manifest:
           - cmsis
           - cmsis_6
           - hal_renesas
+          - segger
   self:
     path: zephyr-architecture-lab

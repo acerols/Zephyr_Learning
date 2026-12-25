@@ -49,8 +49,4 @@ CPUIDのPartNo（ビット15:4）が0xD21ならCortex-M33です。接続時に�
 
 ## 4. 自動実機評価（HIL）
 
-GitHub-hosted runnerでELFをビルドし、接続済みボードを持つ専用のprivate self-hosted runnerでGDBを実行する構成が便利です。公開リポジトリから直接self-hosted runnerを呼び出さず、privateリポジトリに手動実行の実機評価ワークフローを置きます。ビルド対象のコミットを固定し、転送したELFのハッシュを検証してください。
-
-評価は、(1) GDB接続とCPUID確認（書き込みなし）、(2) 許可とバックアップ後のELF書き込みとmain到達、(3) タイマー・セマフォ経由でworkerに到達、の順に行います。UART出力は別途確認します。
-
-参考: [SEGGER GDB Server](https://kb.segger.com/J-Link_GDB_Server)、[Cortex-Debug external server](https://github.com/Marus/cortex-debug/wiki/External-gdb-server-configuration)、[GitHub self-hosted runner security](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners)。
+[FPB-RA4E2のYAML駆動HIL・SEGGER RTT](05-hil-rtt.md) を参照してください。評価の実装はZephyr_Learningに、実機runnerへの手動起動はprivate callerに置きます。

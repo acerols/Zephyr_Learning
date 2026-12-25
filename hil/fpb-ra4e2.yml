@@ -1,0 +1,16 @@
+# Breakpoints are reached in this order, using hardware breakpoints.
+breakpoints:
+  - main
+  - app/src/main.c:19
+
+# Maximum wait for each breakpoint.
+breakpoint_timeout_seconds: 20
+
+rtt:
+  # Channel 0 (Zephyr RTT console). Keep collecting after the last breakpoint.
+  capture_seconds: 4
+  # Literal text fragments, in expected order. All other output is retained too.
+  expected:
+    - "architecture lab: main"
+    - "main: give semaphore"
+    - "worker: received semaphore"
