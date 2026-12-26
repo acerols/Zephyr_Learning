@@ -46,6 +46,15 @@ jobs:
             west build -p always -b fpb_ra4e2 -d "build/examples/$app" "examples/fpb_ra4e2/$app"
             python3 examples/fpb_ra4e2/extract_code_flash.py "build/examples/$app/zephyr/zephyr.elf" "build/examples/$app/code-flash.bin"
           done
+      - name: Build FPB-RA4E2 video example and test codec
+        working-directory: zephyr-architecture-lab
+        run: |
+          source scripts/env.sh
+          app=examples/fpb_ra4e2/spi_video_delta
+          west build -p always -b fpb_ra4e2 -d build/examples/spi_video_delta "$app" -- \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/$app/dtc.overlay" -DVIDEO_WIDE=ON
+          python3 examples/fpb_ra4e2/extract_code_flash.py build/examples/spi_video_delta/zephyr/zephyr.elf build/examples/spi_video_delta/code-flash.bin
+          python3 "$app/test_codec.py"
       - name: Smoke test QEMU GDB
         working-directory: zephyr-architecture-lab
         run: python3 scripts/check-qemu.py

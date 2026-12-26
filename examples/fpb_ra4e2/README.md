@@ -221,3 +221,7 @@ ILI9341 SPI transfer PASS
 2026-12-26にFPB-RA4E2実機で転送を確認し、カラーバーの表示も目視確認済みです。書き込み専用SPIではLCDの受信や描画の完了を読み戻せないため、UARTのPASSだけで表示成功と判定しないでください。コードフラッシュ43,112 bytes、RAM使用12,112 bytes。実機試験コードのSHA-256は `1661c40cdbffe5a303d1aac1e75c6020f3a5ab88c05e118f0ceb77de547a0520`。初回試験後は元の128KiBコードフラッシュを完全一致で復元しました。
 
 追跡するドライバ（Zephyr v4.3.0）：[Renesas RA SPI](https://github.com/zephyrproject-rtos/zephyr/blob/v4.3.0/drivers/spi/spi_renesas_ra.c)、[ILI9xxx](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0/drivers/display)、[MIPI DBI](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0/drivers/mipi_dbi)。
+
+## 7. 動画再生・高速化の技術教材
+
+[FPB-RA4E2 × ILI9341 動画再生（ハードウェア、通信仕様、性能検証）](../../docs/fpb-ra4e2-video/README.md) を参照してください。

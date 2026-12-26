@@ -136,3 +136,5 @@ OSの解析用 `app/` とは独立したサンプルです。
 GitHub ActionsではUbuntuとmacOS (Apple Silicon / Intel) で3ターゲットのビルドを試します。実機での動作確認は別に必要です。現時点の確認内容は [検証記録](docs/validation.md) を参照してください。
 
 公式参考: [Zephyr v4.3.0](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0) / [RV64 QEMU](https://docs.zephyrproject.org/latest/boards/qemu/riscv64/doc/index.html) / [MPS2](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) / [FPB-RA4E2](https://www.renesas.com/ja/design-resources/boards-kits/fpb-ra4e2).
+
+- [FPB-RA4E2 × ILI9341 動画再生と性能最適化](docs/fpb-ra4e2-video/README.md)
