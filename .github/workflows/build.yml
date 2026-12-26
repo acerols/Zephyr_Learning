@@ -38,6 +38,14 @@ jobs:
           bash scripts/lab.sh build rv64
           bash scripts/lab.sh build cm33
           bash scripts/lab.sh build ra4e2
+      - name: Build FPB-RA4E2 peripheral examples
+        working-directory: zephyr-architecture-lab
+        run: |
+          source scripts/env.sh
+          for app in uart_echo peripheral_check; do
+            west build -p always -b fpb_ra4e2 -d "build/examples/$app" "examples/fpb_ra4e2/$app"
+            python3 examples/fpb_ra4e2/extract_code_flash.py "build/examples/$app/zephyr/zephyr.elf" "build/examples/$app/code-flash.bin"
+          done
       - name: Smoke test QEMU GDB
         working-directory: zephyr-architecture-lab
         run: python3 scripts/check-qemu.py

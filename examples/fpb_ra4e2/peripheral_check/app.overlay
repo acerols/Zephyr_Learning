@@ -1,0 +1,25 @@
+&pinctrl {
+    adc_test_default: adc_test_default {
+        group1 {
+            psels = <RA_PSEL(RA_PSEL_ADC, 0, 0)>;
+            renesas,analog-enable;
+        };
+    };
+};
+
+&adc0 {
+    status = "okay";
+    pinctrl-0 = <&adc_test_default>;
+    pinctrl-names = "default";
+};
+
+&agt0 {
+    status = "okay";
+    renesas,count-source = "AGT_CLOCK_PCLKB";
+    renesas,prescaler = <0>;
+    interrupts = <30 2>, <31 2>;
+    interrupt-names = "agti", "agtcmai";
+    counter {
+        status = "okay";
+    };
+};
