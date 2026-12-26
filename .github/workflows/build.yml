@@ -42,7 +42,7 @@ jobs:
         working-directory: zephyr-architecture-lab
         run: |
           source scripts/env.sh
-          for app in uart_echo peripheral_check; do
+          for app in uart_echo peripheral_check spi_display; do
             west build -p always -b fpb_ra4e2 -d "build/examples/$app" "examples/fpb_ra4e2/$app"
             python3 examples/fpb_ra4e2/extract_code_flash.py "build/examples/$app/zephyr/zephyr.elf" "build/examples/$app/code-flash.bin"
           done

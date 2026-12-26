@@ -8,7 +8,7 @@ ZephyrのOS内部を、アプリ側からカーネル、アーキテクチャ固
 | Cortex-M33 | mps2/an521/cpu0 | QEMU MPS2 / GDB |
 | Cortex-M33実機 | fpb_ra4e2 | Renesas FPB-RA4E2 / J-Link SWD |
 
-Zephyr **v4.3.0**、Zephyr SDK **0.17.4**に固定します。最新版mainを直接使わず、同じソースとツールで比較します。FPB-RA4E2はこの版の標準ボード一覧にないので、同じMCUを使うEK-RA4E2のSoC定義を利用した独自ボード定義（基本はUART/GPIO、ADC/AGTWはサンプルのoverlayで追加）を同梱します。EKボードそのものとして動かすのではありません。
+Zephyr **v4.3.0**、Zephyr SDK **0.17.4**に固定します。最新版mainを直接使わず、同じソースとツールで比較します。FPB-RA4E2はこの版の標準ボード一覧にないので、同じMCUを使うEK-RA4E2のSoC定義を利用した独自ボード定義（基本はUART/GPIO、ADC/AGTW/SPIはサンプルのoverlayで追加）を同梱します。EKボードそのものとして動かすのではありません。
 
 ## 1. 準備
 
@@ -123,7 +123,7 @@ bash scripts/lab.sh debug ra4e2
 
 ### 実機ペリフェラルサンプル
 
-[UARTエコーバック・ADC・AGTW・k_timer実機評価](examples/fpb_ra4e2/README.md) に、
+[UARTエコーバック・ADC・AGTW・k_timer・SPI/ILI9341実機評価](examples/fpb_ra4e2/README.md) に、
 2026年12月26日に実機で確認したアプリ、ホスト用テスト、ビルド手順、実測ログを収録しています。
 OSの解析用 `app/` とは独立したサンプルです。
 
