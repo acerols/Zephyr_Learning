@@ -11,6 +11,11 @@ manifest:
           - cmsis
           - cmsis_6
           - hal_renesas
+          - hal_stm32
+          - picolibc
+          - mcuboot
+          - zcbor
+          - mbedtls
           - segger
   self:
     path: zephyr-architecture-lab
