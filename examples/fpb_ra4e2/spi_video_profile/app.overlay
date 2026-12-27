@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+&pinctrl {
+    spi0_test_default: spi0_test_default {
+        group1 {
+            /* Arduino D11 MOSI, D12 MISO, D13 SCK (SPIA). */
+            psels = <RA_PSEL(RA_PSEL_SPI, 1, 9)>,
+                    <RA_PSEL(RA_PSEL_SPI, 1, 10)>,
+                    <RA_PSEL(RA_PSEL_SPI, 1, 11)>;
+        };
+    };
+};
+
+&ioport0 { status = "okay"; };
+
+&spi0 {
+    status = "okay";
+    pinctrl-0 = <&spi0_test_default>;
+    pinctrl-names = "default";
+    /* D10 / P301: display CS. */
+    cs-gpios = <&ioport3 1 GPIO_ACTIVE_LOW>;
+
+};
+
+/ {
+    chosen {
+        zephyr,display = &tft;
+    };
+
+    tft_dbi: mipi-dbi {
+        compatible = "zephyr,mipi-dbi-spi";
+        spi-dev = <&spi0>;
+        /* D8 / P006: data or command; D7 / P008: reset. */
+        dc-gpios = <&ioport0 6 GPIO_ACTIVE_HIGH>;
+        reset-gpios = <&ioport0 8 GPIO_ACTIVE_LOW>;
+        write-only;
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        tft: ili9341@0 {
+            compatible = "ilitek,ili9341";
+            reg = <0>;
+            mipi-max-frequency = <50000000>;
+            mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+            width = <240>;
+            height = <320>;
+            pixel-format = <0>;
+            rotation = <0>;
+            /* Initialize after the startup log is available. */
+            zephyr,deferred-init;
+            status = "okay";
+        };
+    };
+};
+
+
+/* Board PLL 200 MHz, PCLKA 100 MHz; SPI divisor 2. */
+&uart0 { current-speed = <3000000>; };

@@ -1,0 +1,4 @@
+&spi0 {
+    rx-dtc;
+    tx-dtc;
+};

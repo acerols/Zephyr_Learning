@@ -9,6 +9,7 @@ OSアーキテクチャ学習用の `app/` は変更しません。
 |---|---|---|
 | [uart_echo](uart_echo/src/main.c) | SCI0でポーリング式UARTエコー | 計61バイト一致、SWDで受信カウンタ0→61 |
 | [peripheral_check](peripheral_check/src/main.c) | ADC0、32bit AGTW0、カーネルタイマー | ADC8回・AGTW0割込み5回・k_timer3回成功 |
+| [spi_display](spi_display/src/main.c) | SPI0・ILI9341（240×320, RGB565） | 4MHzで転送成功・5色表示を目視確認 |
 
 ## 1. ビルド
 
@@ -20,7 +21,9 @@ source scripts/env.sh
 west build -p always -b fpb_ra4e2 -d build/examples/uart_echo examples/fpb_ra4e2/uart_echo
 west build -p always -b fpb_ra4e2 -d build/examples/peripheral_check examples/fpb_ra4e2/peripheral_check
 
-for app in uart_echo peripheral_check; do
+west build -p always -b fpb_ra4e2 -d build/examples/spi_display examples/fpb_ra4e2/spi_display
+
+for app in uart_echo peripheral_check spi_display; do
     python3 examples/fpb_ra4e2/extract_code_flash.py \
         "build/examples/$app/zephyr/zephyr.elf" \
         "build/examples/$app/code-flash.bin"
@@ -180,4 +183,45 @@ RA4E2 PERIPHERAL TEST PASS
 疑似端末を使った確認（エコー成功、PASSマーカー成功、マーカーなしの失敗）を実施しました。
 実機試験時のMCUソースは変更していません。
 この記録は初回実機評価結果であり、CIのビルド成功とは区別します。
-GPT/PWM・SPI・I2C・DMA・ADC電圧精度は未評価です。
+GPT/PWM・I2C・DMA・ADC電圧精度・SPI読み出し・SDカードは未評価です。
+
+## 6. SPI0とILI9341
+
+SDカード不要のSPI書き込み専用デモです。[app.overlay](spi_display/app.overlay) にSPI0（SPIA）とGPIO制御のCS/DC/RESET、Zephyr標準のMIPI DBI SPI/ILI9341ドライバを定義しています。
+
+電源を切ってから接続してください。信号は3.3Vです。
+
+| TFT端子 | FPB-RA4E2 | Arduinoコネクタ |
+|---|---|---|
+| SCK | P111 | D13 (J1-6) |
+| SDI/MOSI | P109 | D11 (J1-4) |
+| CS | P301 | D10 (J1-3) |
+| DC/RS | P006 | D8 (J1-1) |
+| RESET | P008 | D7 (J5-8) |
+| GND | GND | J1-7 または J2-6/7 |
+| SDO/MISO | 接続不要 | D12は未接続 |
+| VCC | モジュールの定格に従う | 3.3V対応ならJ2-4 |
+| LED/BL | モジュールの定格・電流制限に従う | 3.3V・電流制限抵抗内蔵のタイプではJ2-4 |
+
+[FPB-RA4E2ユーザーズマニュアル 表8](https://www.renesas.com/ja/document/mat/fpb-ra4e2-v1-users-manual#page=20) を参照してください。バックライトの消費電流と電源容量を確認し、LEDをGPIOに直接駆動させないでください。VCC/LEDが3.3V対応か不明な場合はモジュール資料で確認してから通電します。
+
+アプリはSPI 4MHz・8bit・ポーリング転送で初期化し、画面を8行ずつ描画します。RGB565の16bit色を上位バイトから送ります。全画面フレームバッファ（153,600 bytes）はRA4E2のRAM（40KiB）に収まらないため、240×8×2 = 3,840 bytesのバッファを繰り返し利用します。
+
+左から赤 (0xF800)、緑 (0x07E0)、青 (0x001F)、白 (0xFFFF)、黒 (0x0000) の縦帯（幅48、高さ320ピクセル）が表示されます。UARTは115200 baud/8N1で受信専用として起動ログを取得します。初期化と転送が成功した場合の実測ログ：
+
+```text
+*** Booting Zephyr OS build 3568e1b6d5cd ***
+RA4E2 SPI DISPLAY TEST START
+[00:00:00.511,000] <inf> ra_spi: frequency: 4000000
+ILI9341 init ret=0
+ILI9341 color bars transfer ret=0 (visual check required)
+ILI9341 SPI transfer PASS
+```
+
+2026-12-26にFPB-RA4E2実機で転送を確認し、カラーバーの表示も目視確認済みです。書き込み専用SPIではLCDの受信や描画の完了を読み戻せないため、UARTのPASSだけで表示成功と判定しないでください。コードフラッシュ43,112 bytes、RAM使用12,112 bytes。実機試験コードのSHA-256は `1661c40cdbffe5a303d1aac1e75c6020f3a5ab88c05e118f0ceb77de547a0520`。初回試験後は元の128KiBコードフラッシュを完全一致で復元しました。
+
+追跡するドライバ（Zephyr v4.3.0）：[Renesas RA SPI](https://github.com/zephyrproject-rtos/zephyr/blob/v4.3.0/drivers/spi/spi_renesas_ra.c)、[ILI9xxx](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0/drivers/display)、[MIPI DBI](https://github.com/zephyrproject-rtos/zephyr/tree/v4.3.0/drivers/mipi_dbi)。
+
+## 7. 動画再生・高速化の技術教材
+
+[FPB-RA4E2 × ILI9341 動画再生（ハードウェア、通信仕様、性能検証）](../../docs/fpb-ra4e2-video/README.md) を参照してください。
