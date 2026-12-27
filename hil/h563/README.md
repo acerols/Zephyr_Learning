@@ -1,6 +1,6 @@
 # NUCLEO-H563ZI 有線 LAN 実習 ｜ Zephyr v4.3.0
 
-**[Ethernet を 4 バイトから学ぶ　全14章](../../docs/ethernet/README.md)**　ネットワーク未経験の方はここから。パケットの読み方、STM32 の回路と Zephyr ドライバ、実測と更新を順に扱います。
+**[Ethernet を 4 バイトから学ぶ　第0〜14章](../../docs/ethernet/README.md)**　ネットワーク未経験の方はここから。配列の 4 バイトがケーブルを通って相手のプログラムに届くまでを追います。
 
 **現在の実機は [06 Ethernet 更新編](06-ethernet-ota.md) の署名付き 1.1.1（Echo + zperf + D-Cache + MCUmgr）。計測手順は [03 iPerf 2 測定編](03-iperf.md)。** 実機対応 ELF は ota/app/zephyr/zephyr.elf。以下のビルド数値と 01・02 の初期観測は Echo 単体版。
 
