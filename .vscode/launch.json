@@ -2,6 +2,63 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "NUCLEO H563ZI boot (Pi OpenOCD 5633)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../mc-lab/boot/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "127.0.0.1:5633",
+            "launchCompleteCommand": "exec-continue",
+            "postRemoteConnectCommands": [
+                {
+                    "text": "monitor reset halt"
+                },
+                {
+                    "text": "thbreak boot_go"
+                }
+            ]
+        },
+        {
+            "name": "NUCLEO H563ZI OTA app (Pi OpenOCD 5633)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../ota/app/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "127.0.0.1:5633",
+            "launchCompleteCommand": "exec-continue",
+            "postRemoteConnectCommands": [
+                {
+                    "text": "monitor reset halt"
+                },
+                {
+                    "text": "thbreak main"
+                }
+            ]
+        },
+        {
+            "name": "NUCLEO H563ZI Hello World (Pi OpenOCD 5633)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../build/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "127.0.0.1:5633",
+            "launchCompleteCommand": "exec-continue",
+            "postRemoteConnectCommands": [
+                {
+                    "text": "monitor reset halt"
+                },
+                {
+                    "text": "thbreak main"
+                }
+            ]
+        },
+        {
             "name": "QEMU GDB: rv64 (start debugserver first)",
             "type": "cppdbg",
             "request": "launch",

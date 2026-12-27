@@ -7,6 +7,7 @@ ZephyrのOS内部を、アプリ側からカーネル、アーキテクチャ固
 | RV64 | qemu_riscv64 | QEMU virt / GDB |
 | Cortex-M33 | mps2/an521/cpu0 | QEMU MPS2 / GDB |
 | Cortex-M33実機 | fpb_ra4e2 | Renesas FPB-RA4E2 / J-Link SWD |
+| Cortex-M33実機 | nucleo_h563zi | [STM32H563ZI Ethernet・MCUboot・OTA 実習](hil/h563/README.md) / ST-LINK SWD |
 
 Zephyr **v4.3.0**、Zephyr SDK **0.17.4**に固定します。最新版mainを直接使わず、同じソースとツールで比較します。FPB-RA4E2はこの版の標準ボード一覧にないので、同じMCUを使うEK-RA4E2のSoC定義を利用した独自ボード定義（基本はUART/GPIO、ADC/AGTWはサンプルのoverlayで追加）を同梱します。EKボードそのものとして動かすのではありません。
 
