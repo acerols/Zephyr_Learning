@@ -1,5 +1,7 @@
 # Zephyr Architecture Lab
 
+**[Ethernet を 4 バイトから学ぶ　全14章](docs/ethernet/README.md)**　ネットワーク未経験の方はここから。パケットの読み方、STM32 の回路と Zephyr ドライバ、実測と更新を順に扱います。
+
 ZephyrのOS内部を、アプリ側からカーネル、アーキテクチャ固有層、SoC/ドライバまでGDBで追跡する学習用リポジトリです。
 
 | ターゲット | westのBOARD | 実行・デバッグ |
