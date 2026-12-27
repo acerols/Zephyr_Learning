@@ -2,6 +2,8 @@
 
 **対象:** Zephyr v4.3.0 / RV64 QEMU / Cortex-M33 QEMU / FPB-RA4E2。C言語とMCUのレジスタ操作・BSP開発の経験を前提に、OS内部を初めて読む人向け。
 
+> 設計原理・リンカ/Devicetree 内部生成・アセンブリ命令レベルの網羅的解説が必要な場合は、姉妹ドキュメントの **[詳解 Zephyr RTOS ソフトウェアアーキテクチャ設計（全12章＋付録）](../book/README.md)** も併せて参照してください。
+
 参照した upstream commit: [`3568e1b6d5cdd51a6b964a2a1d6d29200fea2056`](https://github.com/zephyrproject-rtos/zephyr/commit/3568e1b6d5cdd51a6b964a2a1d6d29200fea2056)（v4.3.0タグの参照先）。
 
 ここではAPIを覚えることよりも、例えば「なぜ `k_sleep()` が戻ってくるのか」を、カーネルのデータ構造からCPUのレジスタまで説明できることをゴールとします。Linuxのプロセスや仮想記憶の理解をそのまま適用せず、単一CPUの組み込みRTOSから始めます。

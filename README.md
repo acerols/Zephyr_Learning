@@ -129,7 +129,8 @@ OSの解析用 `app/` とは独立したサンプルです。
 
 ## 5. 学習ロードマップ
 
-**[Zephyr RTOSアーキテクチャ解析教材（全9章）](docs/architecture/README.md)** を追加しました。RISC-V / Cortex-M33の起動・割込み・タイマ・スケジューラ・コンテキストスイッチ・同期・ドライバ・権限管理を、同じアプリのGDB観察を通して比較します。分析用の再利用可能な [Skill](.agents/skills/zephyr-architecture/SKILL.md) も用意しています。
+- **[詳解 Zephyr RTOS ソフトウェアアーキテクチャ設計 — Cortex-M33 & RISC-V 64 徹底解剖（技術書・全12章＋付録）](docs/book/README.md)**: ブートプロセス・Devicetree・コンテキストスイッチを重点的に、Zephyr v4.3.0 の内部設計を体系的に網羅した技術書ドキュメントです。
+- **[Zephyr RTOSアーキテクチャ解析教材（全9章）](docs/architecture/README.md)**: RISC-V / Cortex-M33の起動・割込み・タイマ・スケジューラ・コンテキストスイッチ・同期・ドライバ・権限管理を、同じアプリのGDB観察を通して比較するハンズオン教材です。分析用の再利用可能な [Skill](.agents/skills/zephyr-architecture/SKILL.md) も用意しています。
 
 [解析ロードマップ](docs/00-roadmap.md) → [起動処理の比較実習](docs/01-boot.md) → 割込み・タイマ・スケジューラと順に進みます。各章は共通カーネルの処理とCPU依存処理を分けて記録します。
 
