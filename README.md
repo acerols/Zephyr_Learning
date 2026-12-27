@@ -113,7 +113,7 @@ IntelliSenseのcompile_commands.jsonは初期設定でRV64を参照します。C
 
 ## 4. FPB-RA4E2実機
 
-**[FPB-RA4E2 + ILI9341 レイトレーシング教材（全5章）](docs/fpb-ra4e2-raytracing/README.md)**：MCU自身でベクトル、球との交差、照明、影、反射を計算し、LCDに描画する実習です。
+**[FPB-RA4E2 + ILI9341 レイトレーシング教材（入門2章＋本編5章＋通し実習）](docs/fpb-ra4e2-raytracing/README.md)**：MCU自身でベクトル、球との交差、照明、影、反射を計算し、LCDに描画する実習です。
 
 [実機の手順と注意事項](docs/02-fpb-ra4e2.md) を参照してください。別PCにGDB Serverを起動する場合は [リモートGDB接続](docs/04-remote-hil.md) を参照してください。YAMLで実機のブレークポイントとRTT期待値を指定する方法は [HIL/RTT自動評価](docs/05-hil-rtt.md) を参照してください。RA4E2のコンソールはRTT、QEMUはUARTです。
 実機はUSB接続してJ-Linkが認識されるホストでの書き込み・デバッグが必要です。QEMUと違って書き込みによりフラッシュが更新されます。既存のファームウェアを必要とする場合は事前にバックアップしてください。

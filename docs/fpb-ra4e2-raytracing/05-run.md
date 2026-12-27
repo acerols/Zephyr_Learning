@@ -117,11 +117,80 @@ cc -std=c11 -Wall -Wextra -Werror -Wno-unused-function -O2 \
 /tmp/raytrace-stage /tmp/raytrace-stage.ppm
 ```
 
-1. 空のみ：trace(ray r) の本体を return sky(r.direction); に置換。上と下のグラデーションを確認（実際にPCでstage1のコンパイル・実行に成功。色変化368、FNV=97a9c031）。
-2. 交差：trace内で hit_scene を呼び、当たれば h.color、外れればsky。球・床の色の境界、手前の球を確認。
-3. 照明：交差時に shade を返す。ただし shadow ray、specular は無効にした状態で始め、明暗を確認。
-4. 影とハイライト：両機能を有効化。床の影、球上部の白いハイライトを確認。
-5. 反射：最終版traceへ。床・球に映る周辺物体を確認。
-6. MCU版では最初の1ストライプを単色に置換して配線・色順を確認。全画面のrender_pixel()へ戻して再ビルドし、PASSと目視を確認。
+### ステージ1：空だけ（Sky only）
+
+raytrace.cのtrace()本体だけを次に置き換えます。
+
+```c
+static vec3 trace(ray r)
+{
+    return sky(r.direction);
+}
+```
+
+上のプレビューコマンドを実行。空のみの青いグラデーション。ホスト実測は76,800画素、色変化368回、FNV=97a9c031。
+
+### ステージ2：交差と単色（Flat color）
+
+trace()を以下に置き換えます。光線が最も手前で当たった材質色だけを返します。
+
+```c
+static vec3 trace(ray r)
+{
+    hit h;
+    if (!hit_scene(r, EPSILON, FAR_LIMIT, &h)) {
+        return sky(r.direction);
+    }
+    return h.color;
+}
+```
+
+同じプレビューコマンドを実行。3球が平面的な円として現れ、床のチェックも見えます。まだ光沢と影・映り込みはありません。FNV=eb96e51c。
+
+### ステージ3：環境光と拡散反射（Diffuse）
+
+ステージ2のtrace()最後のreturn h.color;を次の3行に置き換えます（この段階ではshade()を呼ばない簡易形）。
+
+```c
+vec3 light = vec_normalize(vec_sub(light_position, h.point));
+float diff = clamp01(vec_dot(h.normal, light));
+return vec_scale(h.color, 0.14f + 0.72f * diff);
+```
+
+同じプレビューコマンドを実行。視点や光源を変えなくても法線で明暗が変わり、球が立体的になります。FNV=93cefc01。
+
+### ステージ4：影（Hard shadow）
+
+trace()を次に置き換えます。
+
+```c
+static vec3 trace(ray r)
+{
+    hit h;
+    if (!hit_scene(r, EPSILON, FAR_LIMIT, &h)) {
+        return sky(r.direction);
+    }
+    return shade(r, h);
+}
+```
+
+shade()は正解コードと同じものを使い、鏡面ハイライトだけを0にします。実際のshade()のうち `specular = 0.35f * highlight;` を `specular = 0.0f;` に変更してください。光源への影レイによる遮蔽物判定は残します。
+
+同じプレビューコマンドを実行。床に硬い影が見えます。FNV=92086ad5。
+
+### ステージ5：鏡面ハイライト（Phong）
+
+ステージ4から `specular = 0.35f * highlight;` に戻します。trace()はステージ4のままです。プレビューを実行すると、球に白いハイライトが出ます。FNV=7f06be99。
+
+### ステージ6：周囲の反射（Reflection）
+
+正解版のtrace()全体に戻します。一次交点でshadeを呼ぶだけでなく、反射レイを作ってhit_sceneし、第2の交点をshadeまたはskyで計算して直接色と混合する処理を戻します。
+
+プレビューを実行し床と球に映り込みが出ることを確認。FNV=ce4cc8a1。最後に冒頭の厳格な完成版のテストを実行します。
+
+以上の6段階の画像は [第3章の比較画像](rendering-stages.png) で順番に見られます。FNVはMacで -ffp-contract=off を指定して得た参照値です。変更したコードやコンパイラによる丸めの差等で別の値になった場合でも、画像の特徴を比較し学習を進めてください。
+
+### MCUへ移行する
+全ての正解コードを復元したあと、ファームウェアをビルド・書き込みします。最初は1ストライプを単色に置換して配線・色順を確認しても構いません。その後render_pixel()へ戻して再ビルドし、PASSと目視を確認します。
 
 host_test.cのassert一覧：nearはfloatの誤差許容1e-4、最近接t=4/点/法線、空振り、球内t=1、区間外除外、接線t=5、ゼロ方向除外、床t=2/法線、平行光線除外、反射ベクトル、RGBの原色と範囲外クランプ、全画面の非一様性です。変更回数のassertは単色画像になっていないことを確かめる補助であり、画像の正しさを完全には保証しません。PASSと画像の目視・比較を組み合わせます。
