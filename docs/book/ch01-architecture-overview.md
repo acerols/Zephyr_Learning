@@ -33,30 +33,36 @@ Zephyr RTOS は、これらの要件を満たすために以下の **4つの設�
 
 Zephyr のソフトウェア構造は、責務の境界によって **6つの層** に整理できます。さらに、これらの層をコンパイル時に横断して結び付ける仕組みとして **Kconfig（ソフトウェア構成）** と **Devicetree（ハードウェア構成）** が存在します。
 
-```text
-+=======================================================================+  +------------------------+
-| 1. アプリケーション層 (Application)                                    |  | ビルド時メタデータ層     |
-|    app/src/main.c, app/prj.conf, app/boards/*.conf                    |  |                        |
-+-----------------------------------------------------------------------+  | [Kconfig]              |
-| 2. 公開 API 層 (Public API Contract)                                   |  | ソフトウェア機能選択    |
-|    include/zephyr/kernel.h, device.h, drivers/uart.h, sys/printk.h    |  | -> .config             |
-+-----------------------------------------------------------------------+  | -> autoconf.h          |
-| 3. 共通カーネル層 (Architecture-Independent Kernel)                    |  |                        |
-|    kernel/: init.c, sched.c, thread.c, timeout.c, sem.c, device.c     |  | [Devicetree + Bindings]|
-+-----------------------------------------------------------------------+  | ハードウェア構造記述    |
-| 4. アーキテクチャポート層 (CPU Architecture Port)                      |  | -> zephyr.dts          |
-|    arch/arm/core/cortex_m/     |    arch/riscv/core/                  |  | -> devicetree_         |
-|    リセット, 例外/割込み入口,   |    リセット, Trap 入口,              |  |    generated.h         |
-|    PendSV 切替, MPU, SysTick   |    z_riscv_switch, PMP, CLINT/PLIC   |  |                        |
-+-----------------------------------------------------------------------+  | [Linker Scripts]       |
-| 5. SoC / ボード層 (Platform & Board Description)                       |  | メモリ配置・            |
-|    soc/ (クロック, IRQ, MMIO)  |    boards/ (基板, ピン, LED, 発振器)  |  | Iterable Sections 整列  |
-+-----------------------------------------------------------------------+  +------------------------+
-| 6. デバイスドライバ & HAL 層 (Drivers & Vendor HAL)                    |
-|    drivers/serial/, drivers/timer/, drivers/console/, modules/hal/*   |
-+=======================================================================+
-| ハードウェア (CPU Core / NVIC or CLINT+PLIC / Flash / SRAM / MMIO)     |
-+=======================================================================+
+```mermaid
+flowchart TB
+    subgraph RUNTIME["実行時 6 層アーキテクチャ"]
+        direction TB
+        L1["1. アプリケーション層 (Application) : app/src/main.c, app/prj.conf, app/boards/*.conf"]
+        L2["2. 公開 API 層 (Public API Contract) : include/zephyr/kernel.h, device.h, drivers/uart.h, sys/printk.h"]
+        L3["3. 共通カーネル層 (Architecture-Independent Kernel) : kernel/ (init.c, sched.c, thread.c, timeout.c, sem.c, device.c)"]
+        subgraph L4["4. アーキテクチャポート層 (CPU Architecture Port)"]
+            direction LR
+            L4_M33["Cortex-M33 (arch/arm/core/cortex_m/) : リセット, 例外/割込み入口, PendSV 切替, MPU, SysTick"]
+            L4_RV64["RV64 (arch/riscv/core/) : リセット, Trap 入口, z_riscv_switch, PMP, CLINT/PLIC"]
+        end
+        subgraph L5["5. SoC / ボード層 (Platform & Board Description)"]
+            direction LR
+            L5_SOC["SoC (soc/) : クロック, IRQ, MMIO"]
+            L5_BRD["ボード (boards/) : 基板, ピン, LED, 発振器"]
+        end
+        L6["6. デバイスドライバ & HAL 層 : drivers/serial/, drivers/timer/, drivers/console/, modules/hal/*"]
+        HW["ハードウェア (CPU Core / NVIC or CLINT+PLIC / Flash / SRAM / MMIO)"]
+        L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> HW
+    end
+
+    subgraph BUILD["ビルド時メタデータ層"]
+        direction TB
+        B_KCFG["Kconfig (ソフトウェア機能選択) -> .config, autoconf.h"]
+        B_DT["Devicetree + Bindings (ハードウェア構造記述) -> zephyr.dts, devicetree_generated.h"]
+        B_LD["Linker Scripts (メモリ配置・Iterable Sections 整列)"]
+    end
+
+    BUILD -. "コンパイル・リンク時に各層へ構成を注入" .-> RUNTIME
 ```
 
 各層の責務、代表的なパス、そして「何を知っていて、何を知らないべきか」を以下の表にまとめます。
